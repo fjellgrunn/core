@@ -1,7 +1,7 @@
 /* eslint-disable indent */
  
 import { ComKey, Item, PriKey } from "@fjell/types";
-import { isComKey, isPriKey } from "../key/KUtils";
+import { isComKey, isPriKey } from "../key/KUtils.js";
 
 export const isPriItem = <
   S extends string,

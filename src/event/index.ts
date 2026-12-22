@@ -29,7 +29,7 @@ export {
   isUpdateEvent,
   isDeleteEvent,
   isActionEvent,
-} from './events';
+} from './events.js';
 
 // Subscription Interfaces
 export {
@@ -43,7 +43,7 @@ export {
   generateSubscriptionId,
   createItemSubscription,
   createLocationSubscription,
-} from './subscription';
+} from './subscription.js';
 
 // Event Emitter/Subscriber Interfaces
 export {
@@ -59,7 +59,7 @@ export {
   MessageEventEmitter,
   MessageEventSubscriber,
   MessageEventSystem,
-} from './emitter';
+} from './emitter.js';
 
 // Subscription Matching Logic
 export {
@@ -72,7 +72,7 @@ export {
   findMatchingSubscriptions,
   extractLocationValues,
   compareLocationValues,
-} from './matching';
+} from './matching.js';
 
 // Shared Types and Utilities
 export {
@@ -97,7 +97,7 @@ export {
   isEventSystemError,
   ExtractItemType,
   ExtractEventTypes,
-} from './types';
+} from './types.js';
 
 /**
  * Version of the event system API.

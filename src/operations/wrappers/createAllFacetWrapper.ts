@@ -6,8 +6,8 @@
 
 import { AllFacetOperationMethod, Coordinate, LocKeyArray, OperationParams } from "@fjell/types";
 import { validateFacetName, validateLocations, validateOperationParams } from "@fjell/validation";
-import type { ErrorContext, WrapperOptions } from "./types";
-import LibLogger from "../../logger";
+import type { ErrorContext, WrapperOptions } from "./types.js";
+import LibLogger from "../../logger.js";
 
 const logger = LibLogger.get('operations', 'wrappers', 'allFacet');
 

@@ -1,5 +1,5 @@
 import { ComKey, LocKeyArray, PriKey } from '@fjell/types';
-import type { ErrorInfo } from '../errors/ActionError';
+import type { ErrorInfo } from '../errors/ActionError.js';
 
 export interface OperationContext {
   itemType: string;

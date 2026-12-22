@@ -1,4 +1,4 @@
-import { cPK } from '../key/KUtils';
+import { cPK } from '../key/KUtils.js';
 import {
   CompoundType,
   Condition,

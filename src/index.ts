@@ -1,9 +1,9 @@
 // Framework Major Components
-export { IQFactory } from './item/IQFactory';
-export { IFactory } from './item/IFactory';
-export { AItemService } from "./AItemService";
-export { createCoordinate } from "./Coordinate";
-export * from "./dictionary";
+export { IQFactory } from './item/IQFactory.js';
+export { IFactory } from './item/IFactory.js';
+export { AItemService } from "./AItemService.js";
+export { createCoordinate } from "./Coordinate.js";
+export * from "./dictionary.js";
 
 // Re-export common types from @fjell/types for convenience
 export type {
@@ -54,7 +54,7 @@ export {
   isValidComKey,
   isValidItemKey,
   lkaToIK
-} from './key/KUtils';
+} from './key/KUtils.js';
 
 export {
   queryToParams,
@@ -65,17 +65,17 @@ export {
   abbrevAgg,
   abbrevCompoundCondition,
   abbrevCondition
-} from './item/IQUtils';
+} from './item/IQUtils.js';
 export {
   isPriItem,
   isComItem
-} from './item/IUtils';
+} from './item/IUtils.js';
 
 // Error types and handling
-export * from './errors';
+export * from './errors/index.js';
 
 // Operations Runtime (wrappers, etc.)
-export * from './operations';
+export * from './operations/index.js';
 
 // Event system
-export * from './event';
+export * from './event/index.js';

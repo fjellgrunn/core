@@ -1,6 +1,6 @@
 import deepmerge from 'deepmerge';
 import { ComKey, Item, PriKey } from '@fjell/types';
-import { primaryType } from '../key/KUtils';
+import { primaryType } from '../key/KUtils.js';
 
 export class IFactory<
   V extends Item<S, L1, L2, L3, L4, L5>,

@@ -6,8 +6,8 @@
 
 import { Coordinate, Item, ItemQuery, LocKeyArray, OneMethod } from "@fjell/types";
 import { validateLocations, validatePK, validateQuery } from "@fjell/validation";
-import type { ErrorContext, WrapperOptions } from "./types";
-import LibLogger from "../../logger";
+import type { ErrorContext, WrapperOptions } from "./types.js";
+import LibLogger from "../../logger.js";
 
 const logger = LibLogger.get('operations', 'wrappers', 'one');
 

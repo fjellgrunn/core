@@ -1,7 +1,7 @@
 import { ComKey, ItemTypeArray, LocKeyArray, PriKey } from '@fjell/types';
-import { isComKey, isItemKeyEqualNormalized, isPriKey } from '../key/KUtils';
-import { BaseEvent } from './events';
-import { isItemSubscription, isLocationSubscription, Subscription } from './subscription';
+import { isComKey, isItemKeyEqualNormalized, isPriKey } from '../key/KUtils.js';
+import { BaseEvent } from './events.js';
+import { isItemSubscription, isLocationSubscription, Subscription } from './subscription.js';
 
 /**
  * Core subscription matching logic.

@@ -1,7 +1,7 @@
-export * from './ActionError';
-export * from './ValidationError';
-export * from './NotFoundError';
-export * from './BusinessLogicError';
-export * from './PermissionError';
-export * from './DuplicateError';
+export * from './ActionError.js';
+export * from './ValidationError.js';
+export * from './NotFoundError.js';
+export * from './BusinessLogicError.js';
+export * from './PermissionError.js';
+export * from './DuplicateError.js';
 

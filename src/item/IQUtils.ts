@@ -1,6 +1,6 @@
 import { ComKey, CompoundCondition, Condition, EventQuery, isCondition, Item, ItemQuery, OrderBy, PriKey, QueryParams, Reference, ReferenceItem, References } from "@fjell/types";
-import { isItemKeyEqualNormalized, isPriKey } from "../key/KUtils";
-import LibLogger from "../logger";
+import { isItemKeyEqualNormalized, isPriKey } from "../key/KUtils.js";
+import LibLogger from "../logger.js";
 import * as luxon from 'luxon';
 
 const logger = LibLogger.get('IQUtils');

@@ -1,4 +1,4 @@
-import { ActionError } from './ActionError';
+import { ActionError } from './ActionError.js';
 
 export interface FieldError {
   path: (string | number)[];

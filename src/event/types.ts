@@ -1,5 +1,5 @@
-import { BaseEvent } from './events';
-import { Subscription } from './subscription';
+import { BaseEvent } from './events.js';
+import { Subscription } from './subscription.js';
 
 /**
  * Common event types used throughout the event system.
