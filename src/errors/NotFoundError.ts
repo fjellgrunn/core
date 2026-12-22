@@ -1,4 +1,4 @@
-import { ActionError } from './ActionError';
+import { ActionError } from './ActionError.js';
 
 export class NotFoundError extends ActionError {
   constructor(

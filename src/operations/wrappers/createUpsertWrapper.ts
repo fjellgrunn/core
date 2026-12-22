@@ -5,9 +5,9 @@
  */
 
 import { ComKey, Coordinate, Item, LocKeyArray, PriKey, UpdateOptions, UpsertMethod } from "@fjell/types";
-import LibLogger from "../../logger";
+import LibLogger from "../../logger.js";
 import { validateKey, validateLocations, validatePK } from "@fjell/validation";
-import type { ErrorContext, WrapperOptions } from "./types";
+import type { ErrorContext, WrapperOptions } from "./types.js";
 
 const logger = LibLogger.get('operations', 'wrappers', 'upsert');
 

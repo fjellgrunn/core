@@ -1,4 +1,4 @@
-import { ActionError } from './ActionError';
+import { ActionError } from './ActionError.js';
 
 export class DuplicateError extends ActionError {
   constructor(

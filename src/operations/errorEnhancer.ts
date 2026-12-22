@@ -1,5 +1,5 @@
-import { ActionError, ErrorInfo } from "../errors/ActionError";
-import { OperationContext } from "./OperationContext";
+import { ActionError, ErrorInfo } from "../errors/ActionError.js";
+import { OperationContext } from "./OperationContext.js";
 import { ComKey, PriKey } from "@fjell/types";
 
 /**

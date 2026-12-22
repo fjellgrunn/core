@@ -6,8 +6,8 @@
 
 import { Coordinate, FindOneMethod, Item, LocKeyArray, OperationParams } from "@fjell/types";
 import { validateFinderName, validateLocations, validateOperationParams, validatePK } from "@fjell/validation";
-import type { ErrorContext, WrapperOptions } from "./types";
-import LibLogger from "../../logger";
+import type { ErrorContext, WrapperOptions } from "./types.js";
+import LibLogger from "../../logger.js";
 
 const logger = LibLogger.get('operations', 'wrappers', 'findOne');
 

@@ -1,7 +1,7 @@
 import { ComKey, Item, ItemTypeArray, LocKeyArray, PriKey } from '@fjell/types';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { ActionEvent, BaseEvent, CreateEvent, DeleteEvent, UpdateEvent } from './events';
-import { Subscription, SubscriptionOptions } from './subscription';
+import { ActionEvent, BaseEvent, CreateEvent, DeleteEvent, UpdateEvent } from './events.js';
+import { Subscription, SubscriptionOptions } from './subscription.js';
 
 /**
  * Core EventEmitter interface that storage libraries implement.

@@ -20,20 +20,20 @@
  */
 
 // Types
-export type { WrapperOptions, ErrorContext, WrapperContext } from './types';
+export type { WrapperOptions, ErrorContext, WrapperContext } from './types.js';
 
 // Wrapper functions
-export { createOneWrapper } from './createOneWrapper';
-export { createAllWrapper } from './createAllWrapper';
-export { createGetWrapper } from './createGetWrapper';
-export { createCreateWrapper } from './createCreateWrapper';
-export { createUpdateWrapper } from './createUpdateWrapper';
-export { createUpsertWrapper } from './createUpsertWrapper';
-export { createRemoveWrapper } from './createRemoveWrapper';
-export { createFindWrapper } from './createFindWrapper';
-export { createFindOneWrapper } from './createFindOneWrapper';
-export { createActionWrapper } from './createActionWrapper';
-export { createAllActionWrapper } from './createAllActionWrapper';
-export { createFacetWrapper } from './createFacetWrapper';
-export { createAllFacetWrapper } from './createAllFacetWrapper';
+export { createOneWrapper } from './createOneWrapper.js';
+export { createAllWrapper } from './createAllWrapper.js';
+export { createGetWrapper } from './createGetWrapper.js';
+export { createCreateWrapper } from './createCreateWrapper.js';
+export { createUpdateWrapper } from './createUpdateWrapper.js';
+export { createUpsertWrapper } from './createUpsertWrapper.js';
+export { createRemoveWrapper } from './createRemoveWrapper.js';
+export { createFindWrapper } from './createFindWrapper.js';
+export { createFindOneWrapper } from './createFindOneWrapper.js';
+export { createActionWrapper } from './createActionWrapper.js';
+export { createAllActionWrapper } from './createAllActionWrapper.js';
+export { createFacetWrapper } from './createFacetWrapper.js';
+export { createAllFacetWrapper } from './createAllFacetWrapper.js';
 
