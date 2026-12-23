@@ -6,6 +6,7 @@
 
 import { Coordinate, CreateMethod, CreateOptions, Item } from "@fjell/types";
 import { validateKey, validateLocations, validatePK } from "@fjell/validation";
+import { assertWriteIdentity } from "./writeIdentity.js";
 import type { ErrorContext, WrapperOptions } from "./types.js";
 import LibLogger from "../../logger.js";
 
@@ -77,6 +78,8 @@ export function createCreateWrapper<
           validateLocations(createOptions.locations, coordinate, operationName);
         }
       }
+      if (item.key) validateKey(item.key, coordinate, operationName);
+      assertWriteIdentity(item.key, createOptions?.key, createOptions?.locations);
     }
     
     // Execute

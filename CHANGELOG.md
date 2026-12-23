@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Check write targets, item keys and ordered parent locations for conflicting identities before dispatch. Preserve numeric zero in duplicate errors.
+
 ## [4.4.80] — 2026-07-09
 
 ### Fixed
