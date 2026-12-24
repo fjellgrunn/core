@@ -79,7 +79,7 @@ export function createCreateWrapper<
         }
       }
       if (item.key) validateKey(item.key, coordinate, operationName);
-      assertWriteIdentity(item.key, createOptions?.key, createOptions?.locations);
+      assertWriteIdentity('create', item.key, createOptions?.key, createOptions?.locations);
     }
     
     // Execute

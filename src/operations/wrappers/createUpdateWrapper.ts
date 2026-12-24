@@ -69,7 +69,7 @@ export function createUpdateWrapper<
         );
       }
       if (item.key) validateKey(item.key, coordinate, operationName);
-      assertWriteIdentity(item.key, key);
+      assertWriteIdentity('update', item.key, key);
     }
     
     // Execute

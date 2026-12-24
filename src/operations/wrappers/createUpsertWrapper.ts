@@ -74,7 +74,7 @@ export function createUpsertWrapper<
         );
       }
       if (item.key) validateKey(item.key, coordinate, operationName);
-      assertWriteIdentity(item.key, key, locations);
+      assertWriteIdentity('upsert', item.key, key, locations);
     }
     
     // Execute

@@ -32,6 +32,42 @@ describe('write identity', () => {
     expect(write).toHaveBeenCalledTimes(4);
   });
 
+  it.each([0, 7])('accepts canonical URL text for a numeric body ID and parents (%i)', async id => {
+    const { create, update, upsert, write } = fixture();
+    const fromURL: Player['key'] = {
+      kt: 'player', pk: String(id),
+      loc: [{ kt: 'team', lk: '0' }, { kt: 'league', lk: String(id) }]
+    };
+    const body = { ...player, key: key(id, id) };
+    await create(body, { locations: fromURL.loc });
+    await update(fromURL, body);
+    await upsert(fromURL, body, fromURL.loc);
+    expect(write).toHaveBeenCalledTimes(3);
+    expect(body.key.pk).toBe(id);
+    expect(fromURL.pk).toBe(String(id));
+  });
+
+  it.each(['00', ' 0', '+0', '0.0', '1', '0x0'])(
+    'does not coerce an unrelated route ID or location (%s)', async id => {
+      const { create, update, upsert, write } = fixture();
+      const other = { ...key(), pk: id };
+      const [team, league] = key().loc;
+      const loc: ReturnType<typeof key>['loc'] = [team, { ...league, lk: id }];
+      await expect(update(other, player)).rejects.toThrow(/conflict/i);
+      await expect(create(player, { locations: loc })).rejects.toThrow(/conflict/i);
+      await expect(upsert(key(), player, loc)).rejects.toThrow(/conflict/i);
+      expect(write).not.toHaveBeenCalled();
+    });
+
+  it('rejects rounded integer text and reports a non-retryable typed conflict', async () => {
+    const { update, write } = fixture();
+    const unsafe = Number.MAX_SAFE_INTEGER + 1;
+    await expect(update({ ...key(), pk: String(unsafe) }, { ...player, key: key(0, unsafe) })).rejects.toMatchObject({
+      errorInfo: { code: 'VALIDATION_ERROR', operation: { type: 'update' }, details: { retryable: false } }
+    });
+    expect(write).not.toHaveBeenCalled();
+  });
+
   it('rejects different ancestors before calling any implementation', async () => {
     const { create, update, upsert, write } = fixture();
     await expect(create(player, { locations: key(7).loc })).rejects.toThrow(/conflict/i);
