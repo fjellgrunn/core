@@ -6,6 +6,7 @@
 
 import { ComKey, Coordinate, Item, PriKey, UpdateMethod, UpdateOptions } from "@fjell/types";
 import { validateKey, validatePK } from "@fjell/validation";
+import { assertWriteIdentity } from "./writeIdentity.js";
 import type { ErrorContext, WrapperOptions } from "./types.js";
 import LibLogger from "../../logger.js";
 
@@ -67,6 +68,8 @@ export function createUpdateWrapper<
           `Received: ${Array.isArray(item) ? 'array' : typeof item}`
         );
       }
+      if (item.key) validateKey(item.key, coordinate, operationName);
+      assertWriteIdentity('update', item.key, key);
     }
     
     // Execute

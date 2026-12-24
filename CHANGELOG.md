@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.1] — 2026-12-24
+
+### Fixed
+- Check write targets, item keys and ordered parent locations for conflicting identities before dispatch. Preserve numeric zero in duplicate errors.
+- Accept a safe integer and its exact decimal URL spelling. Reject a different ID, parent order or padded spelling with a non-retryable validation error.
+
 ## [4.4.80] — 2026-07-09
 
 ### Fixed

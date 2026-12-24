@@ -12,7 +12,7 @@ export class DuplicateError extends ActionError {
     
     if (typeof existingItemIdOrKey === 'object' && existingItemIdOrKey !== null) {
       // It's a key object - extract the primary key value and build proper key structure
-      existingItemId = existingItemIdOrKey.pk || existingItemIdOrKey.id || existingItemIdOrKey.primary || null;
+      existingItemId = existingItemIdOrKey.pk ?? existingItemIdOrKey.id ?? existingItemIdOrKey.primary ?? null;
       
       // Build key info with primary field set
       if (existingItemId !== null) {
@@ -36,7 +36,7 @@ export class DuplicateError extends ActionError {
       context: {
         itemType: '',
         ...(keyInfo && { key: keyInfo }),
-        ...(existingItemId && {
+        ...(existingItemId !== null && {
           affectedItems: [{
             id: existingItemId,
             type: '',

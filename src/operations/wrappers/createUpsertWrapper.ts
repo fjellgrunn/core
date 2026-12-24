@@ -7,6 +7,7 @@
 import { ComKey, Coordinate, Item, LocKeyArray, PriKey, UpdateOptions, UpsertMethod } from "@fjell/types";
 import LibLogger from "../../logger.js";
 import { validateKey, validateLocations, validatePK } from "@fjell/validation";
+import { assertWriteIdentity } from "./writeIdentity.js";
 import type { ErrorContext, WrapperOptions } from "./types.js";
 
 const logger = LibLogger.get('operations', 'wrappers', 'upsert');
@@ -72,6 +73,8 @@ export function createUpsertWrapper<
           `Received: ${Array.isArray(item) ? 'array' : typeof item}`
         );
       }
+      if (item.key) validateKey(item.key, coordinate, operationName);
+      assertWriteIdentity('upsert', item.key, key, locations);
     }
     
     // Execute
