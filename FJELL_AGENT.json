@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "core",
+  "title": "Core operations",
+  "role": "core",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/core",
+    "channel": "npm",
+    "version": "5.0.3",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.",
+    "skip": "A single store with no conversion step already has a tested primary-key comparison.",
+    "boundary": "A normalized wire spelling is a transport decision. Keep it out of persistent indexes unless that equivalence is part of the domain."
+  },
+  "integration": {
+    "surface": [
+      "isPriKeyEqual",
+      "isPriKeyEqualNormalized",
+      "isComKeyEqual",
+      "extractKeyTypeArray"
+    ],
+    "approach": "Use exact equality for stored identities. Compare the typed and normalized primary-key results explicitly when the transport supplies a string. On composite keys, inspect every parent with the kind path intact.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Audit the application boundary where a returned record is paired with the requested key. Specify exactly which comparisons use typed equality.",
+    "accept": "The exact address of A/0 matches itself after a round trip, and returning B/0 for the same request is detected.",
+    "reject": "Substitute an otherwise identical record with a different parent. Stop before exposing it. A local-ID-only comparison would incorrectly accept it.",
+    "report": "Show the comparator or read contract used, the mismatch observation and what the caller received."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/core",
+    "revision": "67edb37604714f4361a25a2c462486b11b4b060d",
+    "referenceVersion": "5.0.2",
+    "path": "tests/key/KUtils.test.ts",
+    "sha256": "81e4ee28079c7350265232e8b07bd272707d07891258ec56f7962300687aebc1",
+    "url": "https://github.com/fjellgrunn/core/blob/67edb37604714f4361a25a2c462486b11b4b060d/tests/key/KUtils.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/key/KUtils.test.ts"
+    ]
+  },
+  "related": [
+    "types",
+    "validation",
+    "lib"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
