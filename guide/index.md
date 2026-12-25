@@ -1,30 +1,24 @@
-# @fjell/core - Agentic Guide
+# @fjell/core in a team roster
 
-## Purpose
+[@fjell/core@5.0.2](https://www.npmjs.com/package/@fjell/core/v/5.0.2) · [source v5.0.2](https://github.com/fjellgrunn/core/tree/67edb37604714f4361a25a2c462486b11b4b060d) · [field guide](https://getfjell.com/core.html?language=typescript)
 
-Core Item/Key framework and base abstractions used by higher-level Fjell libraries.
+Use the verified tag for reproduction. Recheck the version in `package.json` before applying this to a newer checkout.
 
-This guide is optimized for AI-assisted code generation and integration workflows.
+## Does the number 0 mean the same thing as the text 0?
 
-## Documentation
+The same public API offers exact and normalized key comparisons. Choose deliberately at a wire boundary. The two clubs in this exercise have different registration keys.
 
-- **[Usage Guide](./usage.md)** - API-oriented usage patterns and model-safe examples
-- **[Integration Guide](./integration.md)** - Architecture placement, composition rules, and implementation guidance
+| Decision | Criterion |
+| --- | --- |
+| Choose this library | Share the vocabulary for reading an Item and classifying a failure when two backends sit behind one service. |
+| Keep it simpler | Use ordinary equality for a single scalar in a program that has no conversion boundary. |
+| Responsibility of the caller | A common operation name cannot make two stores share a transaction or return an equally fresh result. |
 
-## Key Capabilities
+## Choose a starting point
 
-- Provides item factories and coordinate creation helpers
-- Defines shared dictionaries, operation contracts, and event abstractions
-- Supplies reusable primitives consumed by @fjell/lib and providers
+- [Run one program](usage.md) from a clean consumer. Expected result — Explicit normalization matches 0 with its URL spelling. The clubs remain distinct.
+- [Trace the interfaces](integration.md) to see what belongs in the surrounding application.
+- [Check the source and plan a failure case](playbooks.md) against the verified release.
+- [Read the field books](https://getfjell.com/books.html#route-identity) · Should this be an Item, a PItem or a CItem?
 
-## Installation
-
-```bash
-npm install @fjell/core
-```
-
-## Public API Highlights
-
-- `IQFactory`, `IFactory`, and `AItemService`
-- `createCoordinate` and dictionary exports
-- Shared errors, operations, and event exports
+[Decision data](https://getfjell.com/agents/core.json) · [All sixteen exercises](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/recipes.json)

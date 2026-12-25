@@ -6,6 +6,18 @@
 
 > Use the shared key operations when several layers name the same record. Keep the order of parents intact through a round trip.
 
+## Does the number 0 mean the same thing as the text 0?
+
+**[@fjell/core@5.0.2](https://github.com/fjellgrunn/core/tree/67edb37604714f4361a25a2c462486b11b4b060d) · Node.js 22 + 24**
+
+Explicit normalization matches 0 with its URL spelling. The clubs remain distinct.
+
+[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/core.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+
+A normalized match can combine identifiers. The comparison does not change the types in storage.
+
+> The project notes below span earlier releases. Use the pinned example for a clean install.
+
 Core Item and Key Framework for Fjell - The foundational library that provides essential item management, key utilities, and service coordination for the entire Fjell ecosystem.
 
 ## Features

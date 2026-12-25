@@ -1,32 +1,26 @@
-# Integration Guide
+# Connecting @fjell/core
 
-Guide for integrating `@fjell/core` into larger Fjell-based systems.
+Use the verified tag for reproduction. Recheck the version in `package.json` before applying this to a newer checkout.
 
-## Where It Fits
+## Where it fits
 
-Core Item/Key framework and base abstractions used by higher-level Fjell libraries.
+Share the vocabulary for reading an Item and classifying a failure when two backends sit behind one service. A common operation name cannot make two stores share a transaction or return an equally fresh result.
 
-## Recommended Integration Pattern
+The [example](usage.md) makes one point observable. The same public API offers exact and normalized key comparisons. Choose deliberately at a wire boundary. The two clubs in this exercise have different registration keys. A normalized match can combine identifiers. The comparison does not change the types in storage.
 
-- Use @fjell/core when building new storage adapters or framework extensions
-- Keep coordinate conventions consistent with backend libraries to avoid key mismatches
-- Use shared errors/events to keep telemetry and retry behavior uniform
+## Two connections to consider
 
-## System Composition Checklist
+| Neighbor | How the application uses it |
+| --- | --- |
+| [@fjell/types](https://getfjell.com/types.html?language=typescript) | Record the Item kind and its nearest parent in the type of the key. |
+| [@fjell/validation](https://getfjell.com/validation.html?language=typescript) | Enforce the same order when accepting an untyped HTTP payload. |
 
-- Define package boundaries: schema/types, transport, operations, adapters, and UI.
-- Keep contracts stable by sharing @fjell/types interfaces where applicable.
-- Centralize retries/timeouts/logging around infrastructure-facing operations.
-- Validate inputs at API boundaries before invoking persistence or provider layers.
-- Add contract and integration tests for every generated workflow.
+These are design choices. The actual direct Fjell relationships in the [release manifest](https://github.com/fjellgrunn/core/blob/67edb37604714f4361a25a2c462486b11b4b060d/package.json) are listed below.
 
-## Cross-Library Pairings
+[@fjell/logging](https://getfjell.com/logging.html?language=typescript), [@fjell/types](https://getfjell.com/types.html?language=typescript), [@fjell/validation](https://getfjell.com/validation.html?language=typescript).
 
-- Pair with @fjell/types for shared contracts.
-- Pair with @fjell/validation for input and schema checks.
-- Pair with @fjell/logging for observability in integration flows.
-- Pair with storage/router/provider packages based on your runtime architecture.
+## Try the boundary in your application
 
-## Integration Example Shape
+Read a missing key and then disconnect a test reader. A service outage must remain distinguishable from an absent row.
 
-Use this package behind an application service layer that exposes stable domain methods. Generated code should call those service methods, not raw infrastructure primitives, unless your architecture intentionally keeps infrastructure at the edge.
+Check an outcome and its side effects separately. Keep the authorization decision with the application. [Read the related chapters](https://getfjell.com/books.html#route-identity) or [run the focused checks](playbooks.md).
