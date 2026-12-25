@@ -1,4 +1,10 @@
+[![Fjell Core · TypeScript. Keys and shared operations.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/core.jpg)](https://getfjell.com/core.html?language=typescript)
+
+[Field guide](https://getfjell.com/core.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-core) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-core) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Core
+
+> Use the shared key operations when several layers name the same record. Keep the order of parents intact through a round trip.
 
 Core Item and Key Framework for Fjell - The foundational library that provides essential item management, key utilities, and service coordination for the entire Fjell ecosystem.
 
