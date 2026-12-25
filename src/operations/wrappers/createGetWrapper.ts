@@ -51,7 +51,7 @@ export function createGetWrapper<
   ): Promise<V | null> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called with key:`, key);
+      logger.debug('get started');
     }
     
     // Validate key structure
@@ -64,7 +64,7 @@ export function createGetWrapper<
       const result = await implementation(key);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Result:`, result ? 'found' : 'not found');
+        logger.debug('get completed');
       }
       
       // Validate primary key type if result exists
@@ -87,28 +87,11 @@ export function createGetWrapper<
       // Preserve NotFoundError instances - don't wrap them
       // This allows upsert and other operations to properly detect "not found" cases
       if (error instanceof NotFoundError) {
-        logger.debug(`[${operationName}] Item not found`, {
-          component: 'core',
-          wrapper: 'createGetWrapper',
-          operation: operationName,
-          key: JSON.stringify(key),
-          itemType: coordinate.kta[0],
-          note: 'This is expected behavior when item does not exist'
-        });
+        logger.debug('get item not found');
         throw error;
       }
       
-      logger.error(`[${operationName}] Operation failed in wrapper`, {
-        component: 'core',
-        wrapper: 'createGetWrapper',
-        operation: operationName,
-        key: JSON.stringify(key),
-        itemType: coordinate.kta[0],
-        errorType: (error as Error).constructor?.name,
-        errorMessage: (error as Error).message,
-        suggestion: 'Check key validity, database connectivity, and implementation error handling',
-        coordinate: JSON.stringify(coordinate)
-      });
+      logger.error('get failed');
       
       throw new Error(
         `[${operationName}] Operation failed: ${(error as Error).message}`,

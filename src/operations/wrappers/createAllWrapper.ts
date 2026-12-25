@@ -52,7 +52,7 @@ export function createAllWrapper<
   ): Promise<AllOperationResult<V>> => {
     
     if (wrapperOptions.debug) {
-      logger.debug(`[${operationName}] Called with:`, { query, locations, allOptions });
+      logger.debug('all started');
     }
     
     // Validate query and locations
@@ -63,14 +63,7 @@ export function createAllWrapper<
       // Validate pagination options
       if (allOptions && 'limit' in allOptions && allOptions.limit != null) {
         if (!Number.isInteger(allOptions.limit) || allOptions.limit < 1) {
-          logger.error(`Invalid limit parameter in ${operationName}`, {
-            component: 'core',
-            wrapper: 'createAllWrapper',
-            operation: operationName,
-            limit: allOptions.limit,
-            limitType: typeof allOptions.limit,
-            suggestion: 'Use a positive integer (1, 2, 3, ...) for limit parameter'
-          });
+          logger.error('all invalid limit');
           throw new Error(
             `[${operationName}] limit must be a positive integer, got: ${allOptions.limit} (${typeof allOptions.limit}). ` +
             `Suggestion: Use limit: 10 or similar positive integer value.`
@@ -93,7 +86,7 @@ export function createAllWrapper<
       const result = await implementation(normalizedQuery, normalizedLocations, allOptions);
       
       if (wrapperOptions.debug) {
-        logger.debug(`[${operationName}] Result: ${result.items.length} items, total: ${result.metadata.total}`);
+        logger.debug('all completed');
       }
       
       // Validate primary key types for all items

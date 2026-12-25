@@ -13,9 +13,9 @@ export const createCoordinate = <
 >(kta: ItemTypeArray<S, L1, L2, L3, L4, L5> | S, scopes: string[] = []): Coordinate<S, L1, L2, L3, L4, L5> => {
   const ktArray = Array.isArray(kta) ? kta : [kta];
   const toString = () => {
-    logger.debug("toString", { kta, scopes });
+    logger.debug("toString");
     return `${ktArray.join(', ')} - ${scopes.join(', ')}`;
   }
-  logger.debug("createCoordinate", { kta: ktArray, scopes, toString });
+  logger.debug("createCoordinate");
   return { kta: ktArray as ItemTypeArray<S, L1, L2, L3, L4, L5>, scopes, toString };
 }

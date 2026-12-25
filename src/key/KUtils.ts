@@ -63,7 +63,7 @@ export const createNormalizedHashFunction = <T>() => {
 export const isPriKeyEqualNormalized = <
   S extends string,
 >(a: PriKey<S>, b: PriKey<S>): boolean => {
-  logger.trace('isPriKeyEqualNormalized', { a, b });
+  logger.trace('isPriKeyEqualNormalized');
   return !!(a && b &&
     normalizeKeyValue(a.pk) === normalizeKeyValue(b.pk) &&
     a.kt === b.kt);
@@ -76,7 +76,7 @@ export const isLocKeyEqualNormalized = <
   L4 extends string = never,
   L5 extends string = never
 >(a: LocKey<L1 | L2 | L3 | L4 | L5>, b: LocKey<L1 | L2 | L3 | L4 | L5>): boolean => {
-  logger.trace('isLocKeyEqualNormalized', { a, b });
+  logger.trace('isLocKeyEqualNormalized');
   return !!(a && b &&
     normalizeKeyValue(a.lk) === normalizeKeyValue(b.lk) &&
     a.kt === b.kt);
@@ -90,7 +90,7 @@ export const isComKeyEqualNormalized = <
   L4 extends string = never,
   L5 extends string = never
 >(a: ComKey<S, L1, L2, L3, L4, L5>, b: ComKey<S, L1, L2, L3, L4, L5>): boolean => {
-  logger.trace('isComKeyEqualNormalized', { a, b });
+  logger.trace('isComKeyEqualNormalized');
   if (a && b && isPriKeyEqualNormalized({ kt: a.kt, pk: a.pk } as PriKey<S>, { kt: b.kt, pk: b.pk } as PriKey<S>)) {
     if (a.loc.length === b.loc.length) {
       for (let i = 0; i < a.loc.length; i++) {
@@ -115,7 +115,7 @@ export const isItemKeyEqualNormalized = <
   L4 extends string = never,
   L5 extends string = never
 >(a: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>, b: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>): boolean => {
-  logger.trace('isItemKeyEqualNormalized', { a, b });
+  logger.trace('isItemKeyEqualNormalized');
   if (isComKey(a) && isComKey(b)) {
     return isComKeyEqualNormalized(a as ComKey<S, L1, L2, L3, L4, L5>, b as ComKey<S, L1, L2, L3, L4, L5>);
   } else if (isPriKey(a) && isPriKey(b)) {
@@ -138,7 +138,7 @@ export const isItemKeyEqual = <
   L4 extends string = never,
   L5 extends string = never
 >(a: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>, b: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>): boolean => {
-  logger.trace('isKeyEqual', { a, b });
+  logger.trace('isKeyEqual');
   if (isComKey(a) && isComKey(b)) {
     return isComKeyEqual(a as ComKey<S, L1, L2, L3, L4, L5>, b as ComKey<S, L1, L2, L3, L4, L5>);
   } else if (isPriKey(a) && isPriKey(b)) {
@@ -155,7 +155,7 @@ export const isItemKeyEqual = <
 export const isPriKeyEqual = <
   S extends string,
 >(a: PriKey<S>, b: PriKey<S>): boolean => {
-  logger.trace('isPriKeyEqual', { a, b });
+  logger.trace('isPriKeyEqual');
   return a && b && a.pk === b.pk && a.kt === b.kt;
 }
 
@@ -166,7 +166,7 @@ export const isLocKeyEqual = <
   L4 extends string = never,
   L5 extends string = never
 >(a: LocKey<L1 | L2 | L3 | L4 | L5>, b: LocKey<L1 | L2 | L3 | L4 | L5>): boolean => {
-  logger.trace('isLocKeyEqual', { a, b });
+  logger.trace('isLocKeyEqual');
   return a && b && a.lk === b.lk && a.kt === b.kt;
 }
 
@@ -178,7 +178,7 @@ export const isComKeyEqual = <
   L4 extends string = never,
   L5 extends string = never
 >(a: ComKey<S, L1, L2, L3, L4, L5>, b: ComKey<S, L1, L2, L3, L4, L5>): boolean => {
-  logger.trace('isComKeyEqual', { a, b });
+  logger.trace('isComKeyEqual');
   if (a && b && isPriKeyEqual({ kt: a.kt, pk: a.pk } as PriKey<S>, { kt: b.kt, pk: b.pk } as PriKey<S>)) {
     if (a.loc.length === b.loc.length) {
       for (let i = 0; i < a.loc.length; i++) {
@@ -196,12 +196,12 @@ export const isComKeyEqual = <
 }
 
 export const isItemKey = (key: any): boolean => {
-  logger.trace('isItemKey', { key });
+  logger.trace('isItemKey');
   return key !== undefined && (isComKey(key) || isPriKey(key));
 }
 
 export const isLocKey = (key: any): boolean => {
-  logger.trace('isLocKey', { key });
+  logger.trace('isLocKey');
   return key !== undefined && (key.lk !== undefined && key.kt !== undefined);
 }
 
@@ -214,7 +214,7 @@ export const generateKeyArray = <
   L5 extends string = never,
 >(key: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S> | LocKeyArray<L1, L2, L3, L4, L5> | []):
   Array<PriKey<S> | LocKey<L1 | L2 | L3 | L4 | L5>> => {
-  logger.trace('generateKeyArray', { key });
+  logger.trace('generateKeyArray');
   const keys: Array<PriKey<S> | LocKey<L1 | L2 | L3 | L4 | L5>> = [];
 
   if (isComKey(key as any) || isPriKey(key as any)) {
@@ -241,7 +241,7 @@ export const constructPriKey = <S extends string>(
   pk: string | number | PriKey<S>,
   kt: S,
 ) => {
-  logger.trace('constructPriKey', { pk, kt });
+  logger.trace('constructPriKey');
   let pri: PriKey<S>;
   if (typeof pk === 'string' || typeof pk === 'number') {
     pri = { kt: kt as S, pk: pk };
@@ -263,7 +263,7 @@ export const toKeyTypeArray = <
   L5 extends string = never
 >(ik: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>):
   string[] => {
-  logger.trace('toKeyTypeArray', { ik });
+  logger.trace('toKeyTypeArray');
   if (isComKey(ik)) {
     const ck = ik as ComKey<S, L1, L2, L3, L4, L5>;
     return [ck.kt, ...ck.loc.map((l: LocKey<L1 | L2 | L3 | L4 | L5>) => l.kt)];
@@ -285,7 +285,7 @@ export const extractKeyTypeArray = <
   L5 extends string = never
 >(key: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S> | LocKeyArray<L1, L2, L3, L4, L5>):
   string[] => {
-  logger.trace('extractKeyTypeArray', { key });
+  logger.trace('extractKeyTypeArray');
 
   if (isComKey(key as any)) {
     const ck = key as ComKey<S, L1, L2, L3, L4, L5>;
@@ -296,7 +296,7 @@ export const extractKeyTypeArray = <
     // This is a LocKeyArray
     return key.map(locKey => locKey.kt);
   } else {
-    logger.warning('extractKeyTypeArray: Unknown key type', { key });
+    logger.warning('extractKeyTypeArray: Unknown key type');
     return [];
   }
 }
@@ -309,7 +309,7 @@ export const abbrevIK = <
   L4 extends string = never,
   L5 extends string = never
 >(ik: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>): string => {
-  logger.trace('abbrevIK', { ik });
+  logger.trace('abbrevIK');
   if (ik) {
     if (isComKey(ik)) {
       const ck = ik as ComKey<S, L1, L2, L3, L4, L5>;
@@ -329,7 +329,7 @@ export const abbrevLKA = <
   L4 extends string = never,
   L5 extends string = never
 >(keyArray: Array<LocKey<L1 | L2 | L3 | L4 | L5>> | null): string => {
-  logger.trace('abbrevLKA', { keyArray });
+  logger.trace('abbrevLKA');
   if (keyArray === undefined || keyArray === null) {
     return 'null LKA';
   } else {
@@ -351,7 +351,7 @@ export const primaryType = <
   L4 extends string = never,
   L5 extends string = never
 >(ik: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>): string => {
-  logger.trace('primaryType', { ik });
+  logger.trace('primaryType');
   if (isComKey(ik)) {
     return (ik as ComKey<S, L1, L2, L3, L4, L5>).kt;
   } else {
@@ -373,7 +373,7 @@ export const itemKeyToLocKeyArray =
     L4 extends string = never,
     L5 extends string = never
   >(ik: PriKey<S> | ComKey<S, L1, L2, L3, L4, L5>): LocKeyArray<S, L1, L2, L3, L4> => {
-    logger.trace('itemKeyToLocKeyArray', { ik: abbrevIK(ik) });
+    logger.trace('itemKeyToLocKeyArray');
     let lka: Array<LocKey<L1 | L2 | L3 | L4 | L5>> = [];
     if (isComKey(ik)) {
       const ck = ik as ComKey<S, L1, L2, L3, L4, L5>;
@@ -385,7 +385,7 @@ export const itemKeyToLocKeyArray =
       const pk = ik as PriKey<S>;
       lka = [{ kt: pk.kt, lk: pk.pk } as unknown as LocKey<L1 | L2 | L3 | L4 | L5>];
     }
-    logger.trace('itemKeyToLocKeyArray Results', { ik: abbrevIK(ik), lka: abbrevLKA(lka) });
+    logger.trace('itemKeyToLocKeyArray Results');
     return lka as LocKeyArray<S, L1, L2, L3, L4>;
   }
 
@@ -405,7 +405,7 @@ export const locKeyArrayToItemKey =
     L5 extends string = never
   >(lka: LocKeyArray<L1, L2, L3, L4, L5>):
     PriKey<L1> | ComKey<L1, L2, L3, L4, L5> => {
-    logger.trace('locKeyArrayToItemKey', { lka: abbrevLKA(lka as Array<LocKey<L1 | L2 | L3 | L4 | L5>>) });
+    logger.trace('locKeyArrayToItemKey');
 
     if (lka && lka.length === 1) {
       const priKey = cPK(lka[0].lk, lka[0].kt);

@@ -53,7 +53,7 @@ export function createUpdateWrapper<
   ): Promise<V> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called with:`, { key, item, updateOptions });
+      logger.debug('update started');
     }
     
     // Validate
@@ -77,7 +77,7 @@ export function createUpdateWrapper<
       const result = await implementation(key, item, updateOptions);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Updated item:`, result.key);
+        logger.debug('update completed');
       }
       
       // Validate primary key type

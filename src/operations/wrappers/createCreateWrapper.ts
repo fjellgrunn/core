@@ -52,7 +52,7 @@ export function createCreateWrapper<
   ): Promise<V> => {
     
     if (wrapperOptions.debug) {
-      logger.debug(`[${operationName}] Called with:`, { item, options: createOptions });
+      logger.debug('create started');
     }
     
     // Validate
@@ -87,7 +87,7 @@ export function createCreateWrapper<
       const result = await implementation(item, createOptions);
       
       if (wrapperOptions.debug) {
-        logger.debug(`[${operationName}] Created item:`, result.key);
+        logger.debug('create completed');
       }
       
       // Validate primary key type
@@ -107,18 +107,7 @@ export function createCreateWrapper<
         throw wrapperOptions.onError(error as Error, context);
       }
       
-      logger.error(`[${operationName}] Operation failed in wrapper`, {
-        component: 'core',
-        wrapper: 'createCreateWrapper',
-        operation: operationName,
-        itemType: coordinate.kta[0],
-        hasKey: createOptions && 'key' in createOptions,
-        hasLocations: createOptions && 'locations' in createOptions,
-        errorType: (error as Error).constructor?.name,
-        errorMessage: (error as Error).message,
-        suggestion: 'Check validation rules, required fields, unique constraints, and database connectivity',
-        coordinate: JSON.stringify(coordinate)
-      });
+      logger.error('create failed');
       
       throw new Error(
         `[${operationName}] Operation failed: ${(error as Error).message}`,

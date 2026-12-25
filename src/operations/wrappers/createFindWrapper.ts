@@ -113,7 +113,7 @@ export function createFindWrapper<
   ): Promise<FindOperationResult<V>> => {
 
     if (options.debug) {
-      logger.debug(`[${operationName}] Called:`, { finder, params, locations, findOptions });
+      logger.debug('find started');
     }
 
     // Validate
@@ -135,7 +135,7 @@ export function createFindWrapper<
       if (isFindOperationResult<V>(result)) {
         // Finder opted-in: validate and return as-is
         if (options.debug) {
-          logger.debug(`[${operationName}] Finder "${finder}" opted-in to pagination, found ${result.items.length} items (total: ${result.metadata.total})`);
+          logger.debug('find returned a page');
         }
 
         // Validate primary key types for all items
@@ -151,7 +151,7 @@ export function createFindWrapper<
       } else {
         // Legacy finder: apply post-processing pagination
         if (options.debug) {
-          logger.debug(`[${operationName}] Finder "${finder}" using legacy signature, applying post-processing pagination`);
+          logger.debug('find using legacy pagination');
         }
 
         // Validate primary key types for all items
@@ -178,18 +178,8 @@ export function createFindWrapper<
 
       // Enhanced error message for finder operations
       const errorMessage = error instanceof Error ? error.message : String(error);
-      const errorStack = error instanceof Error ? error.stack : null;
-      const errorCause = error instanceof Error && 'cause' in error ? error.cause : null;
 
-      logger.error(`[${operationName}] Operation failed for finder "${finder}"`, {
-        finder,
-        params,
-        locations,
-        findOptions,
-        errorMessage,
-        errorStack,
-        errorCause
-      });
+      logger.error('find failed');
 
       throw new Error(
         `[${operationName}] Operation failed for finder "${finder}": ${errorMessage}`,

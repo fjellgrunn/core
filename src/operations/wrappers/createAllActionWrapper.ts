@@ -52,7 +52,7 @@ export function createAllActionWrapper<
   ): Promise<[V[], AffectedKeys]> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called:`, { action, params, locations });
+      logger.debug('allAction started');
     }
     
     // Validate
@@ -71,10 +71,7 @@ export function createAllActionWrapper<
       const result = await implementation(action, normalizedParams, normalizedLocations);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Action "${action}" completed:`, {
-          itemsAffected: result[0].length,
-          affectedKeys: result[1].length
-        });
+        logger.debug('allAction completed');
       }
       
       // Validate primary key types for all returned items
