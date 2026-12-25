@@ -54,7 +54,7 @@ export function createUpsertWrapper<
   ): Promise<V> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called with:`, { key, item, locations, updateOptions });
+      logger.debug('upsert started');
     }
     
     // Validate
@@ -82,7 +82,7 @@ export function createUpsertWrapper<
       const result = await implementation(key, item, locations, updateOptions);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Upserted item:`, result.key);
+        logger.debug('upsert completed');
       }
       
       // Validate primary key type

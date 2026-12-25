@@ -52,7 +52,7 @@ export function createFindOneWrapper<
   ): Promise<V | null> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called:`, { finder, params, locations });
+      logger.debug('findOne started');
     }
     
     // Validate
@@ -71,7 +71,7 @@ export function createFindOneWrapper<
       const result = await implementation(finder, normalizedParams, normalizedLocations);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Result for finder "${finder}":`, result ? 'found' : 'not found');
+        logger.debug('findOne completed');
       }
       
       // Validate primary key type if result exists

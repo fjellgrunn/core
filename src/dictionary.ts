@@ -24,20 +24,20 @@ export class Dictionary<T, V> {
           this.map[hashedKey] = { originalKey, value };
         } catch {
           // If parsing fails, we can't recover the original key
-          logger.warning('Cannot recover original key from legacy map entry', { hashedKey });
+          logger.warning('Cannot recover original key from legacy map entry');
         }
       });
     }
   }
 
   public set(key: T, item: V): void {
-    logger.trace('set', { key, item });
+    logger.trace('set');
     const hashedKey = this.hashFunction(key);
     this.map[hashedKey] = { originalKey: key, value: item };
   }
 
   public get(key: T): V | null {
-    logger.trace('get', { key });
+    logger.trace('get');
     const hashedKey = this.hashFunction(key);
     const entry = this.map[hashedKey];
     // Check if entry exists AND the original key matches the requested key
@@ -51,7 +51,7 @@ export class Dictionary<T, V> {
   }
 
   public delete(key: T): void {
-    logger.trace('delete', { key });
+    logger.trace('delete');
     const hashedKey = this.hashFunction(key);
     delete this.map[hashedKey];
   }

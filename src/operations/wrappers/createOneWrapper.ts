@@ -62,7 +62,7 @@ export function createOneWrapper<
     
     // Debug logging if enabled
     if (options.debug) {
-      logger.debug(`[${operationName}] Called with:`, { query, locations });
+      logger.debug('one started');
     }
     
     // 1. Validate parameters (unless explicitly skipped)
@@ -85,7 +85,7 @@ export function createOneWrapper<
       const result = await implementation(normalizedQuery, normalizedLocations);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Result:`, result ? 'found' : 'not found');
+        logger.debug('one completed');
       }
       
       // Validate primary key type if result exists

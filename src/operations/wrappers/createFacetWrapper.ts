@@ -51,7 +51,7 @@ export function createFacetWrapper<
   ): Promise<any> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called:`, { key, facet, params });
+      logger.debug('facet started');
     }
     
     // Validate
@@ -69,7 +69,7 @@ export function createFacetWrapper<
       const result = await implementation(key, facet, normalizedParams);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Facet "${facet}" completed`);
+        logger.debug('facet completed');
       }
       
       return result;

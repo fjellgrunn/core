@@ -105,8 +105,8 @@ const isRefQueryMatch =
     queryRef: ComKey<S, L1, L2, L3, L4, L5> | PriKey<S>,
     references: References,
   ): boolean => {
-    logger.trace('doesRefMatch', { queryRef, references });
-    logger.debug('Comparing Ref', { refKey, itemRef: references[refKey], queryRef });
+    logger.trace('doesRefMatch');
+    logger.debug('Comparing Ref');
     if (!references[refKey]) {
       return false;
     }
@@ -155,13 +155,13 @@ const isConditionQueryMatch = <
     item: Item<S, L1, L2, L3, L4, L5>,
   ): boolean => {
   const propKey = queryCondition.column;
-  logger.trace('doesConditionMatch', { propKey, queryCondition, item });
+  logger.trace('doesConditionMatch');
   // eslint-disable-next-line no-undefined
   if (item[propKey] === undefined) {
-    logger.debug('Item does not contain prop under key', { propKey, item });
+    logger.debug('Item does not contain prop under key');
     return false;
   }
-  logger.debug('Comparing Condition', { propKey, itemProp: item[propKey], queryCondition });
+  logger.debug('Comparing Condition');
 
   // Handle null values - only == and != make sense with null
   if (queryCondition.value === null) {
@@ -228,7 +228,7 @@ const isAggQueryMatch = <
   // Aggregations are flattened ({ key, ...itemProps }). Legacy wrappers used { key, item }.
   const legacyItem = (agg as { item?: Item<S, L1, L2, L3, L4, L5> }).item;
   const aggItem = (legacyItem ?? agg) as Item<S, L1, L2, L3, L4, L5>;
-  logger.debug('Comparing Agg', { aggKey, aggItem, aggQuery });
+  logger.debug('Comparing Agg');
   if (!aggItem || !aggItem.key) {
     return false;
   }
@@ -248,21 +248,21 @@ const isEventQueryMatch = <
     item: Item<S, L1, L2, L3, L4, L5>,
   ): boolean => {
   if (!item.events[eventKey]) {
-    logger.debug('Item does not contain event under key', { eventKey, events: item.events });
+    logger.debug('Item does not contain event under key');
     return false;
   } else {
     const itemEvent = item.events[eventKey];
     if (itemEvent.at !== null) {
       if (eventQuery.start && !(eventQuery.start.getTime() <= itemEvent.at.getTime())) {
-        logger.debug('Item date before event start query', { eventQuery, itemEvent });
+        logger.debug('Item date before event start query');
         return false;
       }
       if (eventQuery.end && !(eventQuery.end.getTime() > itemEvent.at.getTime())) {
-        logger.debug('Item date after event end query', { eventQuery, itemEvent });
+        logger.debug('Item date after event end query');
         return false;
       }
     } else {
-      logger.debug('Item event does contains a null at', { itemEvent });
+      logger.debug('Item event does contains a null at');
       return false;
     }
     return true;
@@ -278,14 +278,14 @@ export const isQueryMatch = <
   L5 extends string = never
 >(item: Item<S, L1, L2, L3, L4, L5>, query: ItemQuery): boolean => {
 
-  logger.trace('isMatch', { item, query });
+  logger.trace('isMatch');
   if (query.refs && item.refs) {
     for (const key in query.refs) {
       const queryRef = query.refs[key];
       if (!isRefQueryMatch(key, queryRef.key, item.refs)) return false;
     }
   } else if (query.refs && !item.refs) {
-    logger.debug('Query contains refs but item does not have refs', { query, item });
+    logger.debug('Query contains refs but item does not have refs');
     return false;
   }
 
@@ -299,7 +299,7 @@ export const isQueryMatch = <
       if (!isEventQueryMatch(key, queryEvent, item)) return false;
     }
   } else if (query.events && !item.events) {
-    logger.debug('Query contains events but item does not have events', { query, item });
+    logger.debug('Query contains events but item does not have events');
     return false;
   }
 
@@ -322,7 +322,7 @@ export const isQueryMatch = <
       }
     }
   } else if (query.aggs && !item.aggs) {
-    logger.debug('Query contains aggs but item does not have aggs', { query, item });
+    logger.debug('Query contains aggs but item does not have aggs');
     return false;
   }
 

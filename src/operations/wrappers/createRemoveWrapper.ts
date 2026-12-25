@@ -50,7 +50,7 @@ export function createRemoveWrapper<
   ): Promise<V | void> => {
     
     if (options.debug) {
-      logger.debug(`[${operationName}] Called with key:`, key);
+      logger.debug('remove started');
     }
     
     // Validate key structure
@@ -63,7 +63,7 @@ export function createRemoveWrapper<
       const result = await implementation(key);
       
       if (options.debug) {
-        logger.debug(`[${operationName}] Removed item:`, key);
+        logger.debug('remove completed');
       }
       
       return result;
@@ -78,17 +78,7 @@ export function createRemoveWrapper<
         throw options.onError(error as Error, context);
       }
       
-      logger.error(`[${operationName}] Operation failed in wrapper`, {
-        component: 'core',
-        wrapper: 'createRemoveWrapper',
-        operation: operationName,
-        key: JSON.stringify(key),
-        itemType: coordinate.kta[0],
-        errorType: (error as Error).constructor?.name,
-        errorMessage: (error as Error).message,
-        suggestion: 'Check item exists, delete permissions, referential integrity, and database connectivity',
-        coordinate: JSON.stringify(coordinate)
-      });
+      logger.error('remove failed');
       
       throw new Error(
         `[${operationName}] Operation failed: ${(error as Error).message}`,

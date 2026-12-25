@@ -79,3 +79,23 @@ printf '%s\n' 'Strict Bundler passed'
 npm audit --omit=dev --audit-level=info --json > audit.json
 node -e 'require("node:assert/strict").equal(require("./audit.json").metadata.vulnerabilities.total, 0)'
 printf '%s\n' 'Zero production audit findings'
+
+# Read both streams after exit so this covers the packaged logger and its queue.
+diagnostics=$(LOG_LEVEL=TRACE node --input-type=module 2>&1 <<'JS'
+import assert from 'node:assert/strict';
+import { createCoordinate, createGetWrapper, toKeyTypeArray } from '@fjell/core';
+const address = createCoordinate(['registration', 'team'], ['scope-sentinel']);
+const key = { kt: 'registration', pk: 0, loc: [{ kt: 'team', lk: 'owner-sentinel' }] };
+assert.deepEqual(toKeyTypeArray(key), address.kta);
+const cause = new Error('driver-sentinel');
+const get = createGetWrapper(address, async requested => {
+  assert.equal(requested, key);
+  throw cause;
+}, { debug: true, operationName: 'method-sentinel' });
+await assert.rejects(get(key), error => error.cause === cause);
+JS
+)
+[[ "$diagnostics" == *'createCoordinate'* && "$diagnostics" == *'toKeyTypeArray'* ]]
+[[ "$diagnostics" == *'Key validation passed'* && "$diagnostics" == *'get failed'* ]]
+[[ "$diagnostics" != *'sentinel'* ]]
+printf '%s\n' 'Packed Core diagnostics passed'

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.2] — 2026-12-25
+
+### Fixed
+- Keep keys, scopes, query values and driver errors out of operation diagnostics. Preserve caller-visible error causes even when an input cannot be serialized.
+- Use Validation 5.0.2 and verify the packed logger with a contained key whose local identifier is zero.
+
 ## [5.0.1] — 2026-12-24
 
 ### Fixed
