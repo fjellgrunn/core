@@ -1,16 +1,79 @@
-# Fjell Core
+# @fjell/core · Integration
 
-Core Item and Key Framework for Fjell - The foundational library that provides essential item management, key utilities, and service coordination for the entire Fjell ecosystem.
+Provides key comparisons, key type extraction and shared operation errors for Fjell. Use it to compare two record identities without loading either record from storage.
 
-## Features
+[npm 5.0.3](https://www.npmjs.com/package/@fjell/core/v/5.0.3) · [Release source](https://github.com/fjellgrunn/core/tree/8f0977065c86349a5595a464b846dea3912c0a0c) · [Manifest](https://github.com/fjellgrunn/core/blob/8f0977065c86349a5595a464b846dea3912c0a0c/package.json)
 
-- **Type-safe item creation** with IFactory
-- **Hierarchical key management** with KUtils
-- **Abstract service layer** with AItemService
-- **Query building and execution** with IQFactory and IQUtils
-- **Comprehensive error handling** with custom error types
-- **Testing utilities** for robust test suites
-- **TypeScript-first design** for excellent developer experience
+[Run the example](https://github.com/fjellgrunn/core/blob/working/.github/README.md) · [Source](core.mjs)
+
+## Compare keys and handle operation errors
+
+Compare keys using the complete parent path. The TypeScript package distinguishes exact and normalized comparisons. The Python and Rust store interfaces distinguish a missing record from a failed read.
+
+| API | Use |
+| --- | --- |
+| `isPriKeyEqual` | Compare two primary keys, including the ID type. |
+| `isPriKeyEqualNormalized` | Compare IDs with the normalization rule. Use only where the application accepts this equivalence. |
+| `isComKeyEqual` | Compare contained record keys, including their parents. |
+| `extractKeyTypeArray` | Read the ordered key types without resolving the record. |
+
+The comparison functions inspect values in memory. Uniqueness and conditional updates require corresponding checks in the store.
+
+## Direct dependencies
+
+Declared Fjell dependencies in the [release manifest](https://github.com/fjellgrunn/core/blob/8f0977065c86349a5595a464b846dea3912c0a0c/package.json).
+
+- [`@fjell/logging`](https://getfjell.com/logging.html?language=typescript) · `5.0.2`
+- [`@fjell/types`](https://getfjell.com/types.html?language=typescript) · `5.0.1`
+- [`@fjell/validation`](https://getfjell.com/validation.html?language=typescript) · `5.0.3`
+
+## Verify the release
+
+1. Use an empty directory and the [example program](https://github.com/fjellgrunn/core/blob/working/docs/core.mjs). Check the output against the expected output.
+2. Inspect the dependency tree with `npm ls @fjell/core` and confirm `5.0.3`. Match the installed version to the [release source](https://github.com/fjellgrunn/core/tree/8f0977065c86349a5595a464b846dea3912c0a0c) before comparing behavior.
+3. Read A/0, then substitute a result for B/0. Verify that the application rejects it. Test an absent record and an unavailable store as separate outcomes.
+
+## Compare the ID type as well as its value
+
+Strict equality distinguishes a number from a string. Use normalized equality only when the application explicitly treats these IDs as equivalent.
+
+Save [core.mjs](https://github.com/fjellgrunn/core/blob/working/docs/core.mjs) in an empty directory. Run the following with Node.js 22.14+ or 24 and npm.
+
+```sh
+npm install --save-exact @fjell/core@5.0.3
+node core.mjs
+```
+
+```js
+import { isPriKeyEqual, isPriKeyEqualNormalized } from "@fjell/core";
+
+const numeric = { kt: "account", pk: 0 };
+const text = { kt: "account", pk: "0" };
+console.log(
+  isPriKeyEqual(numeric, text),
+  isPriKeyEqualNormalized(numeric, text)
+);
+```
+
+Expected output
+
+```text
+false true
+```
+
+## Related APIs
+
+- [Primary keys and composite keys](https://getfjell.com/types.html?language=typescript)
+- [Validate the full key before a lookup](https://getfjell.com/validation.html?language=typescript)
+- [Validate a change before writing](https://getfjell.com/lib.html?language=typescript)
+- [Client requests and response identity](https://getfjell.com/client-api.html?language=typescript)
+- [Scope and invalidate cached data](https://getfjell.com/cache.html?language=typescript)
+- [Define fields, locations and views](https://getfjell.com/schema.html?language=typescript)
+
+[API reference](https://getfjell.com/core.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-core) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-core) · [Tests](https://getfjell.com/core.html?language=typescript#reference-check)
+
+<details>
+<summary>Earlier API examples and project notes</summary>
 
 ## Installation
 
@@ -224,4 +287,4 @@ Licensed under the Apache License 2.0. See LICENSE file for details.
 - **Discussions**: Community support and questions
 - **Documentation**: Comprehensive guides and API reference
 
-Built with love by the Fjell team.
+</details>
