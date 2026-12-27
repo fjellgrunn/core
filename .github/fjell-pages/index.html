@@ -3,36 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3636">
-<meta name="description" content="Provides shared operation utilities, key handling and errors used by server and client libraries.">
-<meta property="og:title" content="Fjell Core">
+<meta name="theme-color" content="#103937">
+<meta name="description" content="Provides key comparisons, key type extraction and shared operation errors for Fjell. Use it to compare two record identities without loading either record from storage.">
+<meta property="og:title" content="@fjell/core · Compare keys and handle operation errors">
 <meta property="og:image" content="https://fjellgrunn.github.io/core/core.webp">
 <meta property="og:image:alt" content="An orange base camp tent beside an alpine lake">
-<title>Core · Fjell</title>
+<title>@fjell/core · Compare keys and handle operation errors · Fjell</title>
 <link rel="canonical" href="https://getfjell.com/core.html">
 <link rel="icon" href="fjell.svg">
-<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="library.css?v=9fe5e80d341156c5">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
-<script src="links.js?v=347bfc152258bef3" defer></script>
+<script src="links.js?v=37220277795cd688" defer></script>
 <script src="diagrams.js?v=73246821e0d92d3d" defer></script>
-<script src="editions.js?v=4dd3285d86f2de45" defer></script>
+<script src="editions.js?v=29bcd4b8e77cf7ee" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/core.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/core">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<nav aria-label="Documentation">
+<a class="brand" href="https://getfjell.com/"><img alt="" width="36" height="36" src="fjell.svg">Fjell</a>
+<a class="optional" href="https://getfjell.com/getting-started.html">Get started</a>
+<a class="optional" href="https://getfjell.com/components.html">Libraries</a>
+<a href="https://getfjell.com/core.html">Full guide</a>
+<a href="https://github.com/fjellgrunn/core">GitHub</a>
+</nav>
 <main id="main">
-<header><div><div class="ey">Foundation / @fjell/core · 5.0.2</div>
-<h1>Core</h1><p>Provides shared operation utilities, key handling and errors used by server and client libraries.</p>
-<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
-</div>
-<figure class="cover"><img class="print" src="core.webp" width="758" height="502" alt="An orange base camp tent beside an alpine lake" fetchpriority="high"><figcaption><b>FIG. 03</b> Shared operations</figcaption></figure>
+<div class="intro">
+<header>
+<div class="ey">Foundation · 5.0.3</div>
+<h1>@fjell/core</h1>
+<p class="lead">Provides key comparisons, key type extraction and shared operation errors for Fjell. Use it to compare two record identities without loading either record from storage.</p>
+<p>Compare keys using the complete parent path. The TypeScript package distinguishes exact and normalized comparisons. The Python and Rust store interfaces distinguish a missing record from a failed read.</p>
+<div class="actions"><a class="primary" href="#exercise">Run the example</a><a href="#diagram">View the diagram</a></div>
 </header>
+<section class="setup" id="setup" aria-labelledby="install-title">
+<h2 id="install-title">Installation</h2>
+<div class="case-switch" role="group" aria-label="Choose a language" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="python" aria-controls="edition-python">Python</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button></div>
+<div class="edition" id="edition-typescript"><h3 class="static-label">TypeScript</h3>
+<div class="release"><strong>@fjell/core</strong><span><a href="https://www.npmjs.com/package/@fjell/core/v/5.0.3">npm · 5.0.3</a></span></div>
+<pre class="wrap" tabindex="0" aria-label="TypeScript setup"><code>npm install --save-exact @fjell/core@5.0.3</code></pre>
+<p>Use Node.js 22.14+ or 24 with npm.</p>
+<h3>Public API</h3><div class="api"><code>isPriKeyEqual</code><code>isPriKeyEqualNormalized</code><code>isComKeyEqual</code><code>extractKeyTypeArray</code></div>
+<p><a href="https://github.com/fjellgrunn/core/tree/8f0977065c86349a5595a464b846dea3912c0a0c">Versioned source</a> · <a href="https://getfjell.com/core.html?language=typescript#reference-check">TypeScript tests</a></p>
+</div>
+<div class="edition" id="edition-python"><h3 class="static-label">Python</h3>
+<div class="release"><strong>fjell-core</strong><span>Source preview · a52f559c3</span></div>
+<pre class="wrap" tabindex="0" aria-label="Python setup"><code>python -m pip install &#x27;fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34&#x27;</code></pre>
+<p>Use Python 3.11 or later with Git in a virtual environment.</p><p>Defines Python protocols for reads, conditional writes and collection access. Copy an Item to another store and verify it by reading the destination.</p>
+<h3>Public API</h3><div class="api"><code>Reader</code><code>Store</code><code>Collection</code><code>copy_verified</code></div>
+<p><a href="https://github.com/fjellgrunn/python-core/tree/a52f559c3d45a30109ca53cae544a382e5309e34">Versioned source</a> · <a href="https://getfjell.com/core.html?language=python#reference-check">Python tests</a></p>
+</div>
+<div class="edition" id="edition-rust"><h3 class="static-label">Rust</h3>
+<div class="release"><strong>fjell-core</strong><span>Source preview · a602d1ae9</span></div>
+<pre class="wrap" tabindex="0" aria-label="Rust setup"><code>fjell-core = { git = &quot;https://github.com/fjellgrunn/rust-core&quot;, rev = &quot;a602d1ae9855724473ce6608e3fe611f3bc51943&quot; }</code></pre>
+<p>Add this entry to <code>[dependencies]</code> in Cargo.toml. Use Rust 1.89 or later and Git.</p><p>Defines Rust traits for keyed reads, conditional writes and collections. Copy an Item and compare the destination with the source.</p>
+<h3>Public API</h3><div class="api"><code>Reader</code><code>Store</code><code>Collection</code><code>copy_verified</code></div>
+<p><a href="https://github.com/fjellgrunn/rust-core/tree/a602d1ae9855724473ce6608e3fe611f3bc51943">Versioned source</a> · <a href="https://getfjell.com/core.html?language=rust#reference-check">Rust tests</a></p>
+</div>
+</section>
+</div>
+<section class="example" id="exercise" aria-labelledby="exercise-title">
+<div>
+<div class="ey">Node.js example</div>
+<h2 id="exercise-title">Compare the ID type as well as its value</h2>
+<p>Strict equality distinguishes a number from a string. Use normalized equality only when the application explicitly treats these IDs as equivalent.</p>
+<p>In an empty directory, <a href="core.mjs" download>save core.mjs</a>. Run these commands with Node.js 22.14+ or 24.</p>
+<h3>Install and run</h3>
+<pre class="wrap" tabindex="0" aria-label="Install and run"><code>npm install --save-exact @fjell/core@5.0.3
+node core.mjs</code></pre>
+<h3>Expected output</h3>
+<pre class="wrap output" tabindex="0" aria-label="Expected output"><code>false true</code></pre>
+</div>
+<div>
+<div class="source-head"><code>core.mjs</code><a href="core.mjs" download>Download source</a></div>
+<pre class="wrap" tabindex="0" aria-label="Example program"><code>import { isPriKeyEqual, isPriKeyEqualNormalized } from &quot;@fjell/core&quot;;
+
+const numeric = { kt: &quot;account&quot;, pk: 0 };
+const text = { kt: &quot;account&quot;, pk: &quot;0&quot; };
+console.log(
+  isPriKeyEqual(numeric, text),
+  isPriKeyEqualNormalized(numeric, text)
+);
+</code></pre>
+</div>
+</section>
 <section class="operation-chart" id="diagram" data-flow="core" aria-labelledby="flow-title-core">
 <div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-core">All diagrams →</a></div>
-<h2 id="flow-title-core">How does a reader report a failure?</h2>
+<h2 id="flow-title-core">Missing record and failed read</h2>
 <div class="case-switch" role="group" aria-label="Compare outcomes for shared operations" hidden><button type="button" data-show="missing-entry" aria-controls="core-missing-entry">Missing entry</button><button type="button" data-show="store-offline" aria-controls="core-store-offline">Store offline</button></div>
 <div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="missing-entry" id="core-missing-entry">
 
@@ -44,50 +101,17 @@
 <figcaption><b>Store offline</b> A timeout leaves the result unknown. Report the failed read and allow a retry. A create would risk colliding with an existing entry.</figcaption>
 </figure></div>
 </section>
-<section class="spread">
-<div><div class="ey">In an application</div><h2>Share operations across layers</h2><p>A browser and a server can ask for the same ledger entry with get(key). The server can read SQL while the browser delegates to a remote client. Decide how each boundary treats a missing entry, a bad key and a failed request.</p></div>
-<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Ask both readers for entry zero. Check that a missing record and an unavailable store take different paths. Test string IDs separately if an adapter normalizes numeric keys.</p>
-<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
-</section>
-<section id="setup" class="setup band">
-<div class="ey">Set up a project</div><h2>Choose your language</h2>
-<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-core">differences between editions</a>.</p>
-<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
-<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="core"><!--email_off-->npm install --save-exact @fjell/core@5.0.2<!--/email_off--></code></pre>
-<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/core#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="core">fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "a602d1ae9855724473ce6608e3fe611f3bc51943" }</code></pre>
-<p>Reader, Store, Collection and verified copy. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_core</code>.</p>
-<p><a href="https://github.com/fjellgrunn/rust-core">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-core/blob/a602d1ae9855724473ce6608e3fe611f3bc51943/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="core"><!--email_off-->python -m pip install 'fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34'<!--/email_off--></code></pre>
-<p>Reader, Store, Collection and verified copy. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_core</code>.</p>
-<p><a href="https://github.com/fjellgrunn/python-core">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-core/blob/a52f559c3d45a30109ca53cae544a382e5309e34/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
-<section class="band spread" id="exercise">
-<div><div class="ey">Node.js Lab / @fjell/core</div>
-<h2>Does the number 0 mean the same thing as the text 0?</h2><p>The same public API offers exact and normalized key comparisons. Choose deliberately at a wire boundary. The two clubs in this exercise have different registration keys.</p>
-<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/core.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-<div><div class="ey">Observed on Node 22 + 24</div><p><strong>Explicit normalization matches 0 with its URL spelling. The clubs remain distinct.</strong></p>
-<p>A normalized match can combine identifiers. The comparison does not change the types in storage.</p></div></section>
-<section class="spread" id="decision">
-<div><div class="ey">Choosing a component</div><h2>When to use Core</h2>
-<p>Share the vocabulary for reading an Item and classifying a failure when two backends sit behind one service.</p>
-<p>A common operation name cannot make two stores share a transaction or return an equally fresh result.</p>
-<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/core.json">For agents (JSON)</a></div></div>
-<div><div class="ey">Field Library / Identity</div>
-<h2>Should this be an Item, a PItem or a CItem?</h2>
-<p>Read a missing key and then disconnect a test reader. A service outage must remain distinguishable from an absent row.</p>
-<div class="links"><a href="https://getfjell.com/books.html#route-identity">Read the chapters →</a><a href="https://github.com/fjellgrunn/core/tree/67edb37604714f4361a25a2c462486b11b4b060d">TypeScript v5.0.2 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-</section>
-<section class="band"><div class="ey">Library map</div>
-<h2>What connects to Core?</h2>
-<a href="https://getfjell.com/architecture.html#part-core">See all the connections →</a>
-<div class="near"><a href="https://getfjell.com/types.html"><img class="print" src="types.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Types →</strong><span>Describes Items, keys, locations, events, references and operations at compile time.</span></a><a href="https://getfjell.com/validation.html"><img class="print" src="validation.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Validation →</strong><span>Checks the shape of keys and Items at runtime. Domain rules and permission decisions still belong to the application.</span></a><a href="https://getfjell.com/lib.html"><img class="print" src="lib.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Lib →</strong><span>Composes server-side operations with validators, lifecycle hooks, finders, actions and facets.</span></a></div>
+<section class="notes" id="decision">
+<div><h2>Compare keys and handle operation errors</h2>
+<p>The comparison functions inspect values in memory. Uniqueness and conditional updates require corresponding checks in the store.</p>
+<h3>What to verify</h3><p>Read A/0, then substitute a result for B/0. Verify that the application rejects it. Test an absent record and an unavailable store as separate outcomes.</p>
+<p><a href="https://getfjell.com/core.html#reference-check">Implementation checks</a> · <a href="https://getfjell.com/agents.html#guide-core">API guide for agents</a></p>
+</div>
+<div><h2>Related libraries</h2><ul><li><a href="https://getfjell.com/types.html">Primary keys and composite keys</a></li><li><a href="https://getfjell.com/validation.html">Validate the full key before a lookup</a></li><li><a href="https://getfjell.com/lib.html">Validate a change before writing</a></li><li><a href="https://getfjell.com/client-api.html">Client requests and response identity</a></li><li><a href="https://getfjell.com/cache.html">Scope and invalidate cached data</a></li><li><a href="https://getfjell.com/schema.html">Define fields, locations and views</a></li></ul>
+<p><a href="https://getfjell.com/architecture.html#part-core">Dependencies</a> · <a href="https://getfjell.com/navigator.html#choose">Compare adapters</a></p>
+</div>
 </section>
 </main>
-<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
-</body></html>
+<footer><a href="https://getfjell.com/items.html">Items and keys</a><a href="https://getfjell.com/storage.html">Storage adapters</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/example-node.html#case-core">Node.js Lab</a><a href="https://getfjell.com/agents/core.json">API metadata (JSON)</a></footer>
+</body>
+</html>
